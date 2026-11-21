@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { ref, onMounted } from 'vue'
+
 type Recipe = {
   id: number
   title: string
@@ -9,35 +11,14 @@ type Recipe = {
   rating: number
 }
 
-const recipes: Recipe[] = [
-  {
-    id: 1,
-    title: 'Overnight Oats',
-    description: 'Soak oats in milk overnight',
-    ingredients: ['Oats', 'Milk', 'Banana'],
-    prepTimeMinutes: 5,
-    author: 'Candela',
-    rating: 5,
-  },
-  {
-    id: 2,
-    title: 'Lentil Salad',
-    description: 'Mix lentils with vegetables and lemon',
-    ingredients: ['Lentils', 'Tomato', 'Cucumber', 'Lemon'],
-    prepTimeMinutes: 15,
-    author: 'Luisa',
-    rating: 4,
-  },
-  {
-    id: 3,
-    title: 'Avocado Toast',
-    description: 'Wholegrain bread with avocado and egg',
-    ingredients: ['Bread', 'Avocado', 'Egg'],
-    prepTimeMinutes: 10,
-    author: 'Candela',
-    rating: 5,
-  },
-]
+const recipes = ref<Recipe[]>([])
+
+const backendUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:8080'
+
+onMounted(async () => {
+  const response = await fetch(`${backendUrl}/recipes`)
+  recipes.value = await response.json()
+})
 </script>
 
 <template>
