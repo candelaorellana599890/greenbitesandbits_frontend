@@ -65,3 +65,30 @@ describe('RecipeList', () => {
     expect(firstCard.text()).toContain('5/5')
   })
 })
+
+describe('RecipeList mit Formular', () => {
+  it('zeigt ein neu gespeichertes Rezept sofort in der Liste an', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn()
+        // 1. Aufruf: GET /recipes beim Laden
+        .mockResolvedValueOnce({ json: () => Promise.resolve(testRecipes) })
+        // 2. Aufruf: POST /recipes beim Speichern
+        .mockResolvedValueOnce({
+          ok: true,
+          json: () => Promise.resolve({ ...testRecipes[0], id: 3, title: 'Pasta Pesto' }),
+        }),
+    )
+
+    const wrapper = mount(RecipeList)
+    await flushPromises()
+    await wrapper.find('input[name="title"]').setValue('Pasta Pesto')
+    await wrapper.find('form').trigger('submit')
+    await flushPromises()
+
+    const cards = wrapper.findAll('.recipe-card')
+    expect(cards).toHaveLength(3)
+    expect(cards[2]?.find('h3').text()).toBe('Pasta Pesto')
+  })
+})

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
+import RecipeForm from './RecipeForm.vue'
 
 type Recipe = {
   id: number
@@ -19,6 +20,12 @@ onMounted(async () => {
   const response = await fetch(`${backendUrl}/recipes`)
   recipes.value = await response.json()
 })
+
+// Wird aufgerufen, wenn das Formular ein neues Rezept gespeichert hat:
+// Es erscheint sofort in der Liste, ohne die Seite neu zu laden.
+function addRecipe(recipe: Recipe) {
+  recipes.value.push(recipe)
+}
 </script>
 
 <template>
@@ -34,6 +41,7 @@ onMounted(async () => {
         </p>
       </li>
     </ul>
+    <RecipeForm @created="(recipe) => addRecipe(recipe as Recipe)" />
   </section>
 </template>
 
