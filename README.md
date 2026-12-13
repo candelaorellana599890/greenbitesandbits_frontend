@@ -19,6 +19,11 @@ npm run dev
 ```
 Danach im Browser `http://localhost:5173` öffnen.
 
+### Tests & CI
+- Tests mit Vitest und Vue Test Utils: `src/components/__tests__/RecipeList.spec.ts`
+- Tests lokal ausführen: `npm test`
+- GitHub Actions (`.github/workflows/frontend-tests.yml`) führt die Tests bei jedem Push und Pull Request auf `main` automatisch aus.
+
 ## English
 
 ### Project Description
@@ -35,3 +40,8 @@ npm install
 npm run dev
 ```
 Then open `http://localhost:5173` in the browser.
+
+### Tests & CI
+- Tests with Vitest and Vue Test Utils: `src/components/__tests__/RecipeList.spec.ts`
+- Run tests locally: `npm test`
+- GitHub Actions (`.github/workflows/frontend-tests.yml`) runs the tests automatically on every push and pull request to `main`.
